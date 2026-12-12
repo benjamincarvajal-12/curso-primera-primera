@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Panel docente | Mi Escuela</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d2940;
+      --muted: #64718a;
+      --line: #e4e9f1;
+      --navy: #223f73;
+      --blue: #315dc5;
+      --shadow: 0 10px 28px rgba(32, 54, 91, .08);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; color: var(--ink); background: #f5f7fb; }
+    button, input, select, textarea { font: inherit; }
+    a, button, select { -webkit-tap-highlight-color: transparent; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid #8aafff;
+      outline-offset: 3px;
+    }
+    .topbar { background: white; border-bottom: 1px solid var(--line); }
+    .topbar-inner { width: min(100% - 32px, 1020px); min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 auto; }
+    .brand { display: flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; font-weight: 800; letter-spacing: -.03em; }
+    .brand-mark { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 13px; background: #eaf0ff; font-size: 21px; }
+    .brand small { display: block; color: var(--muted); font-size: 11px; font-weight: 650; letter-spacing: .02em; }
+    .back-link { min-height: 44px; display: inline-flex; align-items: center; padding: 0 12px; border-radius: 12px; color: var(--navy); text-decoration: none; font-size: 13px; font-weight: 750; }
+    .back-link:hover { background: #f0f3f9; }
+    .teacher-page { width: min(100% - 32px, 620px); margin: 30px auto 60px; }
+    .teacher-card { padding: clamp(20px, 5vw, 34px); border: 1px solid var(--line); border-radius: 21px; background: white; box-shadow: var(--shadow); }
+    .teacher-card h1 { margin: 0 0 8px; font-size: clamp(25px, 6vw, 30px); letter-spacing: -.035em; }
+    .intro { margin: 0 0 22px; color: var(--muted); line-height: 1.55; }
+    .demo-note { margin: 0 0 22px; padding: 12px 14px; border-radius: 12px; background: #fff7df; color: #76520d; font-size: 13px; line-height: 1.45; }
+    .form-grid { display: grid; gap: 15px; }
+    .form-field { display: grid; gap: 7px; }
+    .form-field label { font-size: 14px; font-weight: 750; }
+    .form-field input, .form-field select, .form-field textarea { width: 100%; min-height: 48px; padding: 11px 12px; border: 1px solid #d5dce7; border-radius: 11px; background: white; color: var(--ink); }
+    .form-field textarea { min-height: 92px; resize: vertical; }
+    .form-field input[type="file"] { padding: 9px; }
+    .form-field select:disabled { background: #f2f4f8; color: #8a94a5; }
+    .primary-button { min-height: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 17px; border: 0; border-radius: 12px; background: var(--blue); color: white; font-weight: 750; cursor: pointer; }
+    .primary-button:hover { background: #244ba9; }
+    .primary-button.full { width: 100%; margin-top: 4px; }
+    .secondary-button { min-height: 44px; padding: 0 13px; border: 1px solid var(--line); border-radius: 11px; background: white; color: var(--navy); font-weight: 750; cursor: pointer; }
+    .message { min-height: 20px; margin: 0; font-size: 14px; line-height: 1.45; }
+    .message.error { color: #a53131; }
+    .message.success { color: #25724c; }
+    .teacher-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+    .eyebrow { margin: 0 0 5px; color: #526a99; font-size: 12px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+    .published-list { margin-top: 27px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .published-list h2 { margin: 0 0 12px; font-size: 18px; }
+    .published-item { padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .published-item:last-child { border: 0; }
+    .published-item strong { display: block; }
+    .published-item small { color: var(--muted); line-height: 1.5; }
+    .empty-state { padding: 22px 16px; border: 1px dashed #cbd4e2; border-radius: 14px; background: #fbfcfe; color: var(--muted); text-align: center; }
+    .footer { padding: 20px 12px 30px; color: var(--muted); font-size: 12px; text-align: center; }
+    @media (max-width: 640px) {
+      .topbar-inner { width: min(100% - 24px, 1020px); min-height: 62px; }
+      .brand-mark { width: 37px; height: 37px; }
+      .back-link { padding: 0 8px; font-size: 12px; }
+      .teacher-page { width: min(100% - 24px, 620px); margin-top: 18px; }
+      .teacher-top h1 { font-size: 23px; }
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">🏫</span>
+        <span>Mi Escuela<small>Panel docente</small></span>
+      </a>
+      <a class="back-link" href="../">← Volver al curso</a>
+    </div>
+  </header>
+
+  <main class="teacher-page" id="teacherPage"></main>
+  <footer class="footer">Panel docente · Mi Escuela</footer>
+
+  <script>
+    const fields = [
+      { id: "lengua", name: "Campo de Lengua y Literatura", subjects: ["Lengua y Literatura", "Inglés"] },
+      { id: "matematica", name: "Campo de Matemática", subjects: ["Matemática", "Educación Digital"] },
+      { id: "naturales", name: "Campo de Ciencias Naturales", subjects: ["Biología", "Física", "Química"] },
+      { id: "sociales", name: "Campo de Ciencias Sociales", subjects: ["Historia", "Geografía", "Construcción de Ciudadanía"] },
+      { id: "digital", name: "Campo de Educación Digital", subjects: ["Tecnología", "Programación"] },
+      { id: "artistica", name: "Campo de Educación Física y Artística", subjects: ["Educación Física", "Educación Artística"] }
+    ];
+    const storageKey = "mi-escuela-demo-trabajos";
+    const teacherPage = document.getElementById("teacherPage");
+
+    function readAssignments() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        return Array.isArray(saved) ? saved : [];
+      } catch (error) {
+        console.error("No se pudieron leer los trabajos guardados.", error);
+        return [];
+      }
+    }
+
+    function formatDate(date) {
+      if (!date) return "Sin fecha";
+      return new Intl.DateTimeFormat("es-AR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+        .format(new Date(date + "T00:00:00Z"));
+    }
+
+    function renderLogin() {
+      teacherPage.innerHTML = `
+        <section class="teacher-card" aria-labelledby="teacherLoginTitle">
+          <h1 id="teacherLoginTitle">Ingresar al panel</h1>
+          <p class="intro">Iniciá sesión para organizar y publicar trabajos para tu curso.</p>
+          <p class="demo-note">Prototipo: este acceso es solo una demostración local. Para proteger cuentas y publicar para toda la escuela se necesita conectar un servidor de autenticación.</p>
+          <form id="loginForm" class="form-grid">
+            <div class="form-field"><label for="username">Usuario</label><input id="username" name="username" autocomplete="username" required></div>
+            <div class="form-field"><label for="password">Contraseña</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+            <p id="loginMessage" class="message" aria-live="polite"></p>
+            <button class="primary-button full" type="submit">Ingresar</button>
+          </form>
+        </section>`;
+
+      document.getElementById("loginForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const message = document.getElementById("loginMessage");
+        message.className = "message";
+        if (!form.elements.username.value.trim() || !form.elements.password.value) {
+          message.classList.add("error");
+          message.textContent = "Completá tu usuario y contraseña.";
+          return;
+        }
+        sessionStorage.setItem("mi-escuela-demo-profesor", "1");
+        renderDashboard();
+      });
+    }
+
+    function renderDashboard() {
+      const fieldOptions = fields.map((field) => `<option value="${field.id}">${field.name}</option>`).join("");
+      teacherPage.innerHTML = `
+        <section class="teacher-card">
+          <div class="teacher-top">
+            <div><p class="eyebrow">Panel docente</p><h1>Publicar un trabajo</h1></div>
+            <button id="logoutButton" class="secondary-button" type="button">Salir</button>
+          </div>
+          <p class="intro">Completá los datos en orden para que el trabajo quede en el campo y la materia correctos.</p>
+          <form id="publishForm" class="form-grid">
+            <div class="form-field"><label for="course">1. Curso</label><select id="course" name="course" required><option value="1ro-1ra">1ro 1ra</option></select></div>
+            <div class="form-field"><label for="section">2. Sección</label><select id="section" name="section" required><option value="integrators">Trabajos Integradores</option><option value="digital-folder">Carpeta Digital Completa</option></select></div>
+            <div class="form-field"><label for="field">3. Campo</label><select id="field" name="field" required><option value="">Elegí un campo</option>${fieldOptions}</select></div>
+            <div class="form-field"><label for="subject">4. Materia</label><select id="subject" name="subject" required disabled><option value="">Primero elegí un campo</option></select></div>
+            <div class="form-field"><label id="titleLabel" for="workTitle">5. Título</label><input id="workTitle" name="title" maxlength="120" required placeholder="Ej.: Las funciones en la vida cotidiana"></div>
+            <div class="form-field"><label for="description">Descripción corta</label><textarea id="description" name="description" maxlength="500" placeholder="Contales brevemente de qué se trata el trabajo"></textarea></div>
+            <div class="form-field"><label id="dateLabel" for="dueDate">Fecha de entrega</label><input id="dueDate" name="dueDate" type="date" required></div>
+            <div class="form-field"><label for="workFile">Subir archivo</label><input id="workFile" name="file" type="file" required><small style="color:var(--muted)">En esta demostración local, archivos de hasta 5 MB.</small></div>
+            <p id="publishMessage" class="message" aria-live="polite"></p>
+            <button class="primary-button full" type="submit">📤 Publicar trabajo</button>
+          </form>
+          <div class="published-list"><h2>Trabajos publicados en este dispositivo</h2><div id="publishedItems"></div></div>
+        </section>`;
+
+      const fieldSelect = document.getElementById("field");
+      const subjectSelect = document.getElementById("subject");
+      const sectionSelect = document.getElementById("section");
+      const titleLabel = document.getElementById("titleLabel");
+      const dateLabel = document.getElementById("dateLabel");
+      const description = document.getElementById("description");
+      const publishButton = document.querySelector("#publishForm button[type='submit']");
+      sectionSelect.addEventListener("change", () => {
+        const isFolder = sectionSelect.value === "digital-folder";
+        titleLabel.textContent = isFolder ? "5. Nombre del archivo" : "5. Título";
+        document.getElementById("workTitle").placeholder = isFolder ? "Ej.: Guía de actividades" : "Ej.: Las funciones en la vida cotidiana";
+        dateLabel.textContent = isFolder ? "Fecha del archivo" : "Fecha de entrega";
+        description.placeholder = isFolder ? "Descripción corta del material (opcional)" : "Contales brevemente de qué se trata el trabajo";
+        publishButton.textContent = isFolder ? "📤 Publicar archivo" : "📤 Publicar trabajo";
+      });
+      fieldSelect.addEventListener("change", () => {
+        const field = fields.find((item) => item.id === fieldSelect.value);
+        subjectSelect.innerHTML = field
+          ? '<option value="">Elegí una materia</option>' + field.subjects.map((subject) => `<option value="${subject}">${subject}</option>`).join("")
+          : '<option value="">Primero elegí un campo</option>';
+        subjectSelect.disabled = !field;
+      });
+
+      document.getElementById("logoutButton").addEventListener("click", () => {
+        sessionStorage.removeItem("mi-escuela-demo-profesor");
+        renderLogin();
+      });
+      document.getElementById("publishForm").addEventListener("submit", publishWork);
+      renderPublishedItems();
+    }
+
+    function renderPublishedItems() {
+      const container = document.getElementById("publishedItems");
+      const items = readAssignments();
+      if (!items.length) {
+        container.innerHTML = '<div class="empty-state">Todavía no publicaste trabajos desde este dispositivo.</div>';
+        return;
+      }
+      container.innerHTML = "";
+      items.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "published-item";
+        const title = document.createElement("strong");
+        title.textContent = item.title;
+        const detail = document.createElement("small");
+        const field = fields.find((value) => value.id === item.fieldId);
+        const sectionName = item.section === "digital-folder" ? "Carpeta Digital" : "Trabajos Integradores";
+        const dateLabel = item.section === "digital-folder" ? "Fecha del archivo " : "Entrega ";
+        detail.textContent = "1ro 1ra · " + sectionName + " · " + (field ? field.name : "Campo") + " · " + item.subject + " · " + dateLabel + formatDate(item.fileDate || item.dueDate);
+        row.append(title, detail);
+        container.append(row);
+      });
+    }
+
+    function publishWork(event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const message = document.getElementById("publishMessage");
+      const field = fields.find((item) => item.id === form.elements.field.value);
+      const subject = form.elements.subject.value;
+      const file = form.elements.file.files[0];
+      const section = form.elements.section.value;
+      message.className = "message";
+
+      if (!field || !subject || !field.subjects.includes(subject)) {
+        message.classList.add("error");
+        message.textContent = "Elegí un campo y una materia válida antes de publicar.";
+        return;
+      }
+      if (!file) {
+        message.classList.add("error");
+        message.textContent = "Seleccioná el archivo que querés compartir.";
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        message.classList.add("error");
+        message.textContent = "El archivo supera los 5 MB permitidos en esta demostración.";
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onerror = () => {
+        message.classList.add("error");
+        message.textContent = "No se pudo leer el archivo. Probá seleccionarlo de nuevo.";
+      };
+      reader.onload = () => {
+        try {
+          const item = {
+            id: Date.now().toString(),
+            course: form.elements.course.value,
+            section: form.elements.section.value,
+            fieldId: field.id,
+            subject,
+            title: form.elements.title.value.trim(),
+            description: form.elements.description.value.trim(),
+            dueDate: form.elements.dueDate.value,
+            fileDate: form.elements.dueDate.value,
+            createdAt: Date.now(),
+            fileName: file.name,
+            fileData: reader.result
+          };
+          const items = readAssignments();
+          items.push(item);
+          localStorage.setItem(storageKey, JSON.stringify(items));
+          message.classList.add("success");
+          message.textContent = section === "digital-folder"
+            ? "¡Archivo publicado! Ya aparece en la Carpeta Digital de esta materia."
+            : "¡Trabajo publicado! Ya aparece para los alumnos de 1ro 1ra.";
+          form.reset();
+          document.getElementById("subject").disabled = true;
+          document.getElementById("subject").innerHTML = '<option value="">Primero elegí un campo</option>';
+          renderPublishedItems();
+        } catch (error) {
+          console.error("No se pudo guardar el trabajo.", error);
+          message.classList.add("error");
+          message.textContent = "No se pudo guardar. Puede que el almacenamiento del navegador esté lleno.";
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    if (sessionStorage.getItem("mi-escuela-demo-profesor") === "1") renderDashboard();
+    else renderLogin();
+  </script>
+</body>
+</html>

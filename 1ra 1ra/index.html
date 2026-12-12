@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Mi Escuela | 1ro 1ra</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d2940;
+      --muted: #64718a;
+      --line: #e4e9f1;
+      --paper: #fff;
+      --canvas: #f5f7fb;
+      --navy: #223f73;
+      --blue: #315dc5;
+      --shadow: 0 10px 28px rgba(32, 54, 91, .08);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--canvas); }
+    button, input, select, textarea { font: inherit; }
+    button, a, select { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid #8aafff;
+      outline-offset: 3px;
+    }
+    .wrap { width: min(100% - 32px, 1020px); margin: 0 auto; }
+    .topbar { background: var(--paper); border-bottom: 1px solid var(--line); }
+    .topbar-inner { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; font-weight: 800; letter-spacing: -.03em; }
+    .brand-mark { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 13px; background: #eaf0ff; font-size: 21px; }
+    .brand small { display: block; color: var(--muted); font-size: 11px; font-weight: 650; letter-spacing: .02em; }
+    .teacher-link { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 0 14px; border-radius: 12px; color: var(--navy); text-decoration: none; font-size: 14px; font-weight: 750; }
+    .teacher-link:hover { background: #f0f3f9; }
+    main { padding: 26px 0 56px; }
+    .hero { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 24px; padding: 25px 26px; border-radius: 22px; background: linear-gradient(120deg, #223f73, #315dc5); color: white; box-shadow: var(--shadow); }
+    .eyebrow { margin: 0 0 7px; color: #d3ddff; font-size: 12px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(27px, 5vw, 38px); line-height: 1.15; letter-spacing: -.04em; }
+    .hero p:last-child { margin: 9px 0 0; color: #e4eaff; font-size: 15px; }
+    .course-pill { flex: 0 0 auto; padding: 10px 14px; border: 1px solid rgba(255,255,255,.35); border-radius: 13px; background: rgba(255,255,255,.12); font-weight: 750; }
+    .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; margin-bottom: 25px; padding: 6px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
+    .tab { min-height: 50px; border: 0; border-radius: 11px; background: transparent; color: var(--muted); cursor: pointer; font-size: 14px; font-weight: 750; }
+    .tab:hover { background: #f5f7fb; color: var(--ink); }
+    .tab[aria-selected="true"] { background: #eaf0ff; color: #284f9e; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 0 0 14px; }
+    .section-heading h2 { margin: 0; font-size: 22px; letter-spacing: -.025em; }
+    .section-heading p { margin: 5px 0 0; color: var(--muted); font-size: 14px; }
+    .back-button { min-height: 42px; padding: 0 13px; border: 1px solid var(--line); border-radius: 11px; background: white; color: var(--navy); font-weight: 750; cursor: pointer; }
+    .back-button:hover { background: #f5f7fb; }
+    .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .field-card { --field: #526bc7; --tint: #eef0ff; width: 100%; min-height: 120px; display: flex; align-items: center; gap: 15px; padding: 19px; border: 1px solid var(--line); border-left: 5px solid var(--field); border-radius: 17px; background: var(--paper); color: var(--ink); text-align: left; cursor: pointer; box-shadow: 0 4px 14px rgba(32,54,91,.035); transition: transform .15s ease, box-shadow .15s ease; }
+    .field-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .field-icon { width: 55px; height: 55px; flex: 0 0 55px; display: grid; place-items: center; border-radius: 16px; background: var(--tint); font-size: 27px; }
+    .field-card strong { display: block; font-size: 16px; line-height: 1.35; }
+    .field-card small { display: block; margin-top: 5px; color: var(--muted); font-size: 13px; }
+    .field-arrow { margin-left: auto; color: var(--field); font-size: 21px; }
+    .subject-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .subject-card { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 17px; border: 1px solid var(--line); border-radius: 15px; background: white; color: var(--ink); cursor: pointer; text-align: left; font-weight: 750; }
+    .subject-card:hover { border-color: #b7c8f2; background: #fbfcff; }
+    .subject-card span:last-child { color: var(--blue); font-size: 21px; }
+    .assignment-list { display: grid; gap: 12px; }
+    .assignment-card { padding: 19px; border: 1px solid var(--line); border-radius: 16px; background: white; }
+    .assignment-card h3 { margin: 0; font-size: 18px; }
+    .assignment-card p { margin: 9px 0 14px; color: var(--muted); line-height: 1.55; }
+    .assignment-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-bottom: 15px; color: var(--muted); font-size: 13px; }
+    .download-button, .primary-button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 17px; border: 0; border-radius: 12px; background: var(--blue); color: white; text-decoration: none; font-weight: 750; cursor: pointer; }
+    .download-button:hover, .primary-button:hover { background: #244ba9; }
+    .empty-state { padding: 30px 20px; border: 1px dashed #cbd4e2; border-radius: 16px; background: #fbfcfe; color: var(--muted); text-align: center; }
+    .empty-state strong { display: block; margin-bottom: 5px; color: var(--ink); }
+    .info-card { padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: white; }
+    .info-card h3 { margin: 0 0 7px; font-size: 17px; }
+    .info-card p { margin: 0; color: var(--muted); line-height: 1.55; }
+    .file-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .file-row:last-child { border-bottom: 0; }
+    .file-row strong { display: block; overflow-wrap: anywhere; }
+    .file-row small { display: block; margin-top: 4px; color: var(--muted); }
+    .file-row a { color: var(--blue); font-weight: 750; text-decoration: none; white-space: nowrap; }
+    .footer { padding: 20px 0 30px; color: var(--muted); font-size: 12px; text-align: center; }
+
+    [hidden] { display: none !important; }
+
+    @media (max-width: 640px) {
+      .wrap { width: min(100% - 24px, 1020px); }
+      .topbar-inner { min-height: 62px; }
+      .brand-mark { width: 37px; height: 37px; }
+      .teacher-link { padding: 0 9px; font-size: 12px; }
+      main { padding-top: 17px; }
+      .hero { align-items: flex-start; flex-direction: column; gap: 14px; padding: 21px; border-radius: 18px; }
+      .course-pill { padding: 8px 11px; font-size: 13px; }
+      .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; padding: 5px; }
+      .tab { min-height: 48px; padding: 4px; font-size: 12px; line-height: 1.2; }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+      .field-grid, .subject-grid { grid-template-columns: 1fr; gap: 10px; }
+      .field-card { min-height: 98px; padding: 14px; }
+      .field-icon { width: 49px; height: 49px; flex-basis: 49px; font-size: 24px; }
+      .field-card strong { font-size: 15px; }
+      .assignment-card { padding: 16px; }
+      .download-button { width: 100%; }
+      .file-row { align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">🏫</span>
+        <span>Mi Escuela<small>Espacio para alumnos</small></span>
+      </a>
+      <a class="teacher-link" href="profes/"><span aria-hidden="true">🔒</span> Panel de profes</a>
+    </div>
+  </header>
+
+  <main class="wrap" id="studentPage">
+    <section class="hero" aria-labelledby="courseTitle">
+      <div>
+        <p class="eyebrow">Tu espacio de aprendizaje</p>
+        <h1 id="courseTitle">¡Hola, 1ro 1ra!</h1>
+        <p>Encontrá avisos, trabajos y materiales de tu curso.</p>
+      </div>
+      <span class="course-pill">📍 Curso 1ro · División 1ra</span>
+    </section>
+
+    <nav class="tabs" aria-label="Secciones del curso" role="tablist">
+      <button class="tab" id="tab-home" role="tab" aria-selected="true" data-section="home">🏠 Inicio / Avisos</button>
+      <button class="tab" id="tab-integrators" role="tab" aria-selected="false" data-section="integrators">🧩 Trabajos Integradores</button>
+      <button class="tab" id="tab-practicals" role="tab" aria-selected="false" data-section="practicals">✏️ Trabajos Prácticos</button>
+      <button class="tab" id="tab-files" role="tab" aria-selected="false" data-section="files">📁 Archivos Generales</button>
+      <button class="tab" id="tab-folder" role="tab" aria-selected="false" data-section="folder">🗂️ Carpeta Digital Completa</button>
+    </nav>
+
+    <section id="homeSection" role="tabpanel" aria-labelledby="tab-home">
+      <div class="section-heading">
+        <div><h2>Inicio y avisos</h2><p>Las novedades importantes de 1ro 1ra.</p></div>
+      </div>
+      <div id="announcements" class="assignment-list"></div>
+    </section>
+
+    <section id="integratorsSection" role="tabpanel" aria-labelledby="tab-integrators" hidden>
+      <div class="section-heading">
+        <div><h2 id="integratorsTitle">Trabajos Integradores</h2><p id="integratorsSubtitle">Elegí un campo para encontrar los trabajos de cada materia.</p></div>
+        <button id="integratorsBack" class="back-button" type="button" hidden>← Volver</button>
+      </div>
+      <div id="fieldGrid" class="field-grid"></div>
+      <div id="subjectGrid" class="subject-grid" hidden></div>
+      <div id="assignmentList" class="assignment-list" hidden></div>
+    </section>
+
+    <section id="practicalsSection" role="tabpanel" aria-labelledby="tab-practicals" hidden>
+      <div class="section-heading">
+        <div><h2 id="practicalsTitle">Trabajos Prácticos por Materia</h2><p id="practicalsSubtitle">Elegí un campo y después una materia.</p></div>
+        <button id="practicalsBack" class="back-button" type="button" hidden>← Volver</button>
+      </div>
+      <div id="practicalFieldGrid" class="field-grid"></div>
+      <div id="practicalSubjectGrid" class="subject-grid" hidden></div>
+      <div id="practicalEmpty" class="assignment-list" hidden></div>
+    </section>
+
+    <section id="filesSection" role="tabpanel" aria-labelledby="tab-files" hidden>
+      <div class="section-heading"><div><h2>Archivos Generales</h2><p>Materiales compartidos para todo el curso.</p></div></div>
+      <div class="info-card">
+        <h3>Material del curso</h3>
+        <p>Cuando tus profes compartan archivos generales, vas a poder descargarlos desde acá.</p>
+      </div>
+    </section>
+
+    <section id="folderSection" role="tabpanel" aria-labelledby="tab-folder" hidden>
+      <div class="section-heading">
+        <div><h2 id="folderTitle">Carpeta Digital Completa</h2><p id="folderSubtitle">Elegí una materia para ver sus archivos, del más antiguo al más nuevo.</p></div>
+        <button id="folderBack" class="back-button" type="button" hidden>← Volver</button>
+      </div>
+      <div id="folderSubjectGrid" class="subject-grid"></div>
+      <div id="folderFileList" class="assignment-list" hidden></div>
+    </section>
+  </main>
+
+  <footer class="footer" id="siteFooter">Un espacio simple para aprender y organizarte.</footer>
+
+  <script>
+    const fields = [
+      { id: "lengua", name: "Campo de Lengua y Literatura", icon: "📚", color: "#b94c87", tint: "#fcecf5", subjects: ["Lengua y Literatura", "Inglés"] },
+      { id: "matematica", name: "Campo de Matemática", icon: "🔢", color: "#d18b23", tint: "#fff4df", subjects: ["Matemática", "Educación Digital"] },
+      { id: "naturales", name: "Campo de Ciencias Naturales", icon: "🌿", color: "#39845a", tint: "#e8f6ec", subjects: ["Biología", "Física", "Química"] },
+      { id: "sociales", name: "Campo de Ciencias Sociales", icon: "🌎", color: "#4772bd", tint: "#eaf1ff", subjects: ["Historia", "Geografía", "Construcción de Ciudadanía"] },
+      { id: "digital", name: "Campo de Educación Digital", icon: "💻", color: "#7658bb", tint: "#f0ebff", subjects: ["Tecnología", "Programación"] },
+      { id: "artistica", name: "Campo de Educación Física y Artística", icon: "🎨", color: "#cf674a", tint: "#fff0e9", subjects: ["Educación Física", "Educación Artística"] }
+    ];
+    const allSubjects = Array.from(new Set(fields.flatMap((field) => field.subjects)));
+    const storageKey = "mi-escuela-demo-trabajos";
+    let activeSection = "home";
+    let selectedField = null;
+    let selectedSubject = null;
+    let selectedPracticalField = null;
+    let selectedPracticalSubject = null;
+    let selectedDigitalSubject = null;
+
+    const studentPage = document.getElementById("studentPage");
+    const assignmentList = document.getElementById("assignmentList");
+
+    function readAssignments() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        return Array.isArray(saved) ? saved : [];
+      } catch (error) {
+        console.error("No se pudieron leer los trabajos guardados.", error);
+        return [];
+      }
+    }
+
+    function formatDate(date) {
+      if (!date) return "Sin fecha";
+      return new Intl.DateTimeFormat("es-AR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+        .format(new Date(date + "T00:00:00Z"));
+    }
+
+    function formatShortDate(date) {
+      if (!date) return "Sin fecha";
+      return new Intl.DateTimeFormat("es-AR", { day: "2-digit", month: "2-digit", year: "2-digit", timeZone: "UTC" })
+        .format(new Date(date + "T00:00:00Z"));
+    }
+
+    function renderAnnouncements() {
+      const container = document.getElementById("announcements");
+      const announcements = readAssignments().filter((item) => item.section === "integrators")
+        .slice().sort((a, b) => a.dueDate.localeCompare(b.dueDate)).slice(0, 3);
+      container.innerHTML = "";
+      if (!announcements.length) {
+        container.innerHTML = '<div class="empty-state"><strong>Todo al día</strong>Cuando haya avisos nuevos, los vas a encontrar acá.</div>';
+        return;
+      }
+      announcements.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "info-card";
+        const title = document.createElement("h3");
+        title.textContent = item.title;
+        const text = document.createElement("p");
+        text.textContent = item.description || "Nuevo trabajo integrador publicado.";
+        const due = document.createElement("p");
+        due.style.marginTop = "10px";
+        due.textContent = "📅 Entrega: " + formatDate(item.dueDate) + " · " + item.subject;
+        card.append(title, text, due);
+        container.append(card);
+      });
+    }
+
+    function renderFields() {
+      renderFieldCards(document.getElementById("fieldGrid"), showSubjects);
+      renderFieldCards(document.getElementById("practicalFieldGrid"), showPracticalSubjects);
+    }
+
+    function renderFieldCards(grid, onSelect) {
+      grid.innerHTML = "";
+      fields.forEach((field) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "field-card";
+        button.style.setProperty("--field", field.color);
+        button.style.setProperty("--tint", field.tint);
+        button.setAttribute("aria-label", field.name + ", " + field.subjects.length + " materias");
+        const icon = document.createElement("span");
+        icon.className = "field-icon";
+        icon.setAttribute("aria-hidden", "true");
+        icon.textContent = field.icon;
+        const copy = document.createElement("span");
+        const title = document.createElement("strong");
+        title.textContent = field.name;
+        const subtitle = document.createElement("small");
+        subtitle.textContent = field.subjects.length + (field.subjects.length === 1 ? " materia" : " materias");
+        copy.append(title, subtitle);
+        const arrow = document.createElement("span");
+        arrow.className = "field-arrow";
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = "›";
+        button.append(icon, copy, arrow);
+        button.addEventListener("click", () => onSelect(field));
+        grid.append(button);
+      });
+    }
+
+    function showSubjects(field) {
+      selectedField = field;
+      selectedSubject = null;
+      document.getElementById("integratorsTitle").textContent = field.name;
+      document.getElementById("integratorsSubtitle").textContent = "Elegí una materia para ver sus trabajos integradores.";
+      document.getElementById("fieldGrid").hidden = true;
+      document.getElementById("assignmentList").hidden = true;
+      document.getElementById("subjectGrid").hidden = false;
+      document.getElementById("integratorsBack").hidden = false;
+      const grid = document.getElementById("subjectGrid");
+      grid.innerHTML = "";
+      field.subjects.forEach((subject) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "subject-card";
+        const label = document.createElement("span");
+        label.textContent = subject;
+        const arrow = document.createElement("span");
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = "›";
+        button.append(label, arrow);
+        button.addEventListener("click", () => showAssignments(subject));
+        grid.append(button);
+      });
+    }
+
+    function showPracticalSubjects(field) {
+      selectedPracticalField = field;
+      selectedPracticalSubject = null;
+      document.getElementById("practicalsTitle").textContent = field.name;
+      document.getElementById("practicalsSubtitle").textContent = "Elegí la materia para ver sus trabajos prácticos.";
+      document.getElementById("practicalFieldGrid").hidden = true;
+      document.getElementById("practicalSubjectGrid").hidden = false;
+      document.getElementById("practicalEmpty").hidden = true;
+      document.getElementById("practicalsBack").hidden = false;
+      const grid = document.getElementById("practicalSubjectGrid");
+      grid.innerHTML = "";
+      field.subjects.forEach((subject) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "subject-card";
+        const label = document.createElement("span");
+        label.textContent = subject;
+        const arrow = document.createElement("span");
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = "›";
+        button.append(label, arrow);
+        button.addEventListener("click", () => showPracticalEmpty(subject));
+        grid.append(button);
+      });
+    }
+
+    function showPracticalEmpty(subject) {
+      selectedPracticalSubject = subject;
+      document.getElementById("practicalsTitle").textContent = subject;
+      document.getElementById("practicalsSubtitle").textContent = "Trabajos prácticos de " + subject + " para 1ro 1ra.";
+      document.getElementById("practicalSubjectGrid").hidden = true;
+      document.getElementById("practicalEmpty").hidden = false;
+      document.getElementById("practicalsBack").hidden = false;
+      document.getElementById("practicalEmpty").innerHTML =
+        '<div class="empty-state"><strong>Todavía no hay trabajos prácticos</strong>Cuando tu profe comparta actividades de esta materia, van a aparecer acá.</div>';
+    }
+
+    function resetPracticals() {
+      selectedPracticalField = null;
+      selectedPracticalSubject = null;
+      document.getElementById("practicalsTitle").textContent = "Trabajos Prácticos por Materia";
+      document.getElementById("practicalsSubtitle").textContent = "Elegí un campo y después una materia.";
+      document.getElementById("practicalFieldGrid").hidden = false;
+      document.getElementById("practicalSubjectGrid").hidden = true;
+      document.getElementById("practicalEmpty").hidden = true;
+      document.getElementById("practicalsBack").hidden = true;
+    }
+
+    function showDigitalFiles(subject) {
+      selectedDigitalSubject = subject;
+      document.getElementById("folderTitle").textContent = subject;
+      document.getElementById("folderSubtitle").textContent = "Archivos de " + subject + ", ordenados del más antiguo al más nuevo.";
+      document.getElementById("folderSubjectGrid").hidden = true;
+      document.getElementById("folderFileList").hidden = false;
+      document.getElementById("folderBack").hidden = false;
+
+      const list = document.getElementById("folderFileList");
+      list.innerHTML = "";
+      const matches = readAssignments()
+        .filter((item) => item.section === "digital-folder" && item.subject === subject)
+        .sort((a, b) => {
+          const dateOrder = (a.fileDate || a.dueDate || "").localeCompare(b.fileDate || b.dueDate || "");
+          return dateOrder || Number(a.createdAt || a.id) - Number(b.createdAt || b.id);
+        });
+
+      if (!matches.length) {
+        list.innerHTML = '<div class="empty-state"><strong>Esta carpeta todavía está vacía</strong>Cuando un profe suba un archivo de esta materia, va a aparecer acá.</div>';
+        return;
+      }
+
+      matches.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "assignment-card";
+        const title = document.createElement("h3");
+        title.textContent = item.title || item.fileName || "Archivo sin título";
+        const description = document.createElement("p");
+        description.textContent = item.description || item.fileName || "Material de " + subject;
+        const meta = document.createElement("div");
+        meta.className = "assignment-meta";
+        meta.textContent = "📅 " + formatShortDate(item.fileDate || item.dueDate);
+        const download = document.createElement("a");
+        download.className = "download-button";
+        download.href = item.fileData;
+        download.download = item.fileName || "archivo";
+        download.textContent = "⬇ Descargar archivo";
+        card.append(title, description, meta, download);
+        list.append(card);
+      });
+    }
+
+    function resetDigitalFolder() {
+      selectedDigitalSubject = null;
+      document.getElementById("folderTitle").textContent = "Carpeta Digital Completa";
+      document.getElementById("folderSubtitle").textContent = "Elegí una materia para ver sus archivos, del más antiguo al más nuevo.";
+      document.getElementById("folderSubjectGrid").hidden = false;
+      document.getElementById("folderFileList").hidden = true;
+      document.getElementById("folderBack").hidden = true;
+    }
+
+    function renderFolderSubjects() {
+      const grid = document.getElementById("folderSubjectGrid");
+      grid.innerHTML = "";
+      allSubjects.forEach((subject) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "subject-card";
+        const label = document.createElement("span");
+        label.textContent = subject;
+        const arrow = document.createElement("span");
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = "›";
+        button.append(label, arrow);
+        button.addEventListener("click", () => showDigitalFiles(subject));
+        grid.append(button);
+      });
+    }
+
+    function showAssignments(subject) {
+      selectedSubject = subject;
+      document.getElementById("integratorsTitle").textContent = subject;
+      document.getElementById("integratorsSubtitle").textContent = "Trabajos integradores de " + subject + " para 1ro 1ra.";
+      document.getElementById("subjectGrid").hidden = true;
+      assignmentList.hidden = false;
+      document.getElementById("integratorsBack").hidden = false;
+      assignmentList.innerHTML = "";
+      const matches = readAssignments().filter((item) => item.section === "integrators" && item.fieldId === selectedField.id && item.subject === subject);
+      if (!matches.length) {
+        assignmentList.innerHTML = '<div class="empty-state"><strong>Todavía no hay trabajos</strong>Cuando tu profe publique una actividad de esta materia, va a aparecer acá.</div>';
+        return;
+      }
+      matches.sort((a, b) => a.dueDate.localeCompare(b.dueDate)).forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "assignment-card";
+        const title = document.createElement("h3");
+        title.textContent = item.title;
+        const description = document.createElement("p");
+        description.textContent = item.description || "Sin descripción.";
+        const meta = document.createElement("div");
+        meta.className = "assignment-meta";
+        meta.textContent = "📅 Fecha de entrega: " + formatDate(item.dueDate);
+        const download = document.createElement("a");
+        download.className = "download-button";
+        download.href = item.fileData;
+        download.download = item.fileName || "trabajo";
+        download.textContent = "⬇ Descargar archivo";
+        card.append(title, description, meta, download);
+        assignmentList.append(card);
+      });
+    }
+
+    function resetIntegrators() {
+      selectedField = null;
+      selectedSubject = null;
+      document.getElementById("integratorsTitle").textContent = "Trabajos Integradores";
+      document.getElementById("integratorsSubtitle").textContent = "Elegí un campo para encontrar los trabajos de cada materia.";
+      document.getElementById("fieldGrid").hidden = false;
+      document.getElementById("subjectGrid").hidden = true;
+      assignmentList.hidden = true;
+      document.getElementById("integratorsBack").hidden = true;
+    }
+
+    function setSection(section) {
+      activeSection = section;
+      if (section !== "integrators") resetIntegrators();
+      if (section !== "practicals") resetPracticals();
+      if (section !== "folder") resetDigitalFolder();
+      document.querySelectorAll(".tab").forEach((tab) => {
+        const selected = tab.dataset.section === section;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
+      ["home", "integrators", "practicals", "files", "folder"].forEach((name) => {
+        document.getElementById(name + "Section").hidden = name !== section;
+      });
+      if (section === "home") renderAnnouncements();
+    }
+
+    document.querySelectorAll(".tab").forEach((tab) => {
+      tab.addEventListener("click", () => setSection(tab.dataset.section));
+      tab.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        const tabs = Array.from(document.querySelectorAll(".tab"));
+        const index = tabs.indexOf(tab);
+        const next = tabs[(index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
+        next.focus();
+        setSection(next.dataset.section);
+      });
+    });
+
+    document.getElementById("integratorsBack").addEventListener("click", () => {
+      if (selectedSubject) showSubjects(selectedField);
+      else resetIntegrators();
+    });
+    document.getElementById("practicalsBack").addEventListener("click", () => {
+      if (selectedPracticalSubject) showPracticalSubjects(selectedPracticalField);
+      else resetPracticals();
+    });
+    document.getElementById("folderBack").addEventListener("click", resetDigitalFolder);
+
+    window.addEventListener("storage", (event) => {
+      if (event.key !== storageKey) return;
+      renderAnnouncements();
+      if (!studentPage.hidden && activeSection === "integrators" && selectedSubject) showAssignments(selectedSubject);
+      if (!studentPage.hidden && activeSection === "folder") {
+        if (selectedDigitalSubject) showDigitalFiles(selectedDigitalSubject);
+        else renderFolderSubjects();
+      }
+    });
+    renderFields();
+    renderFolderSubjects();
+    renderAnnouncements();
+  </script>
+</body>
+</html>
